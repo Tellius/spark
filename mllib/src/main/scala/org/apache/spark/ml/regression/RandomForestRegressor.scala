@@ -147,8 +147,8 @@ class RandomForestRegressor @Since("1.4.0") (@Since("1.4.0") override val uid: S
       minInstancesPerNode, minWeightFractionPerNode, seed, subsamplingRate, cacheNodeIds,
       checkpointInterval, bootstrap)
 
-    val trees = RandomForest
-      .run(instances, strategy, getNumTrees, getFeatureSubsetStrategy, getSeed, Some(instr), $(intermediateStorageLevel))
+    val trees = RandomForest.run(instances, strategy, getNumTrees, getFeatureSubsetStrategy,
+      getSeed, Some(instr), $(intermediateStorageLevel))
       .map(_.asInstanceOf[DecisionTreeRegressionModel])
     trees.foreach(copyValues(_))
 

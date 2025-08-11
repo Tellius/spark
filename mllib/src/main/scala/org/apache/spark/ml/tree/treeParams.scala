@@ -169,7 +169,7 @@ private[ml] trait DecisionTreeParams extends PredictorParams
   /** @group expertGetParam */
   final def getCacheNodeIds: Boolean = $(cacheNodeIds)
 
-  final def setIntermediateStorageLevel(value: String): this.type = 
+  final def setIntermediateStorageLevel(value: String): this.type =
     set(intermediateStorageLevel, value)
 
   /** (private[ml]) Create a Strategy instance to use with the old API. */

@@ -131,8 +131,9 @@ class DecisionTreeClassifier @Since("1.4.0") (
       probabilityCol, leafCol, maxDepth, maxBins, minInstancesPerNode, minInfoGain,
       maxMemoryInMB, cacheNodeIds, checkpointInterval, impurity, seed, thresholds)
 
-    val trees = RandomForest.run(instances, strategy, numTrees = 1, featureSubsetStrategy = "all",
-      seed = $(seed), instr = Some(instr), parentUID = Some(uid), intermediateStorageLevel = $(intermediateStorageLevel))
+    val trees = RandomForest.run(instances, strategy, numTrees = 1,
+      featureSubsetStrategy = "all", seed = $(seed), instr = Some(instr), parentUID = Some(uid),
+      intermediateStorageLevel = $(intermediateStorageLevel))
 
     trees.head.asInstanceOf[DecisionTreeClassificationModel]
   }

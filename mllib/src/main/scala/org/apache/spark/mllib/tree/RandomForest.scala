@@ -97,8 +97,8 @@ private class RandomForest (
     } else {
       treeStrategy.bootstrap = true
     }
-    val trees: Array[NewDTModel] =
-      NewRandomForest.run(input, treeStrategy, numTrees, featureSubsetStrategy, seed.toLong, "DISK_ONLY")
+    val trees: Array[NewDTModel] = NewRandomForest.run(input, treeStrategy, numTrees,
+      featureSubsetStrategy, seed.toLong, "DISK_ONLY")
     new RandomForestModel(strategy.algo, trees.map(_.toOld))
   }
 

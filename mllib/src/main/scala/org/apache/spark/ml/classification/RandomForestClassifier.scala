@@ -158,8 +158,8 @@ class RandomForestClassifier @Since("1.4.0") (
       maxMemoryInMB, minInfoGain, minInstancesPerNode, minWeightFractionPerNode, seed,
       subsamplingRate, thresholds, cacheNodeIds, checkpointInterval, bootstrap)
 
-    val trees = RandomForest
-      .run(instances, strategy, getNumTrees, getFeatureSubsetStrategy, getSeed, Some(instr), $(intermediateStorageLevel))
+    val trees = RandomForest.run(instances, strategy, getNumTrees, getFeatureSubsetStrategy,
+      getSeed, Some(instr), $(intermediateStorageLevel))
       .map(_.asInstanceOf[DecisionTreeClassificationModel])
     trees.foreach(copyValues(_))
 
